@@ -1,0 +1,23 @@
+name: get-android-gradle-plugin-offline
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create output folder
+        run: mkdir -p out
+
+      - name: Download Android Gradle Plugin JAR from Maven Central mirror
+        run: |
+          set -e
+          echo "Downloading gradle plugin 8.1.2..."
+          curl -fL -o out/gradle-plugin-8.1.2.jar "https://repo1.maven.org/maven2/com/android/tools/build/gradle/8.1.2/gradle-8.1.2.jar"
+          ls -l out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: gradle-plugin-8.1.2
+          path: out/gradle-plugin-8.1.2.jar
