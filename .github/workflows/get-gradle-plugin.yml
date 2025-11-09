@@ -1,0 +1,25 @@
+name: get-android-gradle-plugin
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android Gradle Plugin JAR (8.1.2)
+        run: |
+          set -e
+          mkdir -p out
+          echo "Trying Google Maven URL..."
+          curl -fL -o out/gradle-plugin-8.1.2.jar "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.1.2/gradle-8.1.2.jar" || true
+          if [ ! -s out/gradle-plugin-8.1.2.jar ]; then
+            echo "Google URL failed — trying Maven Central mirror..."
+            curl -fL -o out/gradle-plugin-8.1.2.jar "https://repo1.maven.org/maven2/com/android/tools/build/gradle/8.1.2/gradle-8.1.2.jar"
+          fi
+          ls -l out || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: gradle-plugin-8.1.2
+          path: out/gradle-plugin-8.1.2.jar
